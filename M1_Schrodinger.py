@@ -42,7 +42,12 @@ def myuprim(rr, uu, k, l, mred, hbarc):
     V0 = -116.51; RV = 2.559; aV = 0.8313  # Woods-Saxon
     W0 = -16.94;  RW = 4.165; aW = 0.5277  # parameters, page 3
 
-    p = None  # add missing code according to equation (2.6)
+    # potentials
+    Vrr = V0/(1 + np.exp((rr- RV)/aV))
+    Wrr = W0/(1 + np.exp((rr-RW)/aW))
+
+    #p = None  # add missing code according to equation (2.6)
+    p = l*(l+1)/rr**2 + 2*mred/(hbarc)**2*(Vrr + 1j*Wrr) - k**2
 
     return np.array([uu[1], p * uu[0]])
 

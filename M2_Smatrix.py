@@ -70,9 +70,13 @@ def M2_Smatrix(uend, lmax, rmax, k):
     hminus = np.conj(hplus)
     hminusprim = np.conj(hplusprim)
 
-    beta = None        # add missing code according to eq (2.10)
-    Sl = None          # add missing code according to eq (2.11)
-    phaseshift = None  # add missing code according to eq (2.9)
+    beta = rmax*uend[:, 1]/uend[:, 0] - 1        # add missing code according to eq (2.10)
+    Sl = (beta*hminus - x*hminusprim)/(beta*hplus - x*hplusprim)          # add missing code according to eq (2.11)
+
+    rad = abs(Sl)
+    normSl = Sl/rad
+
+    phaseshift = np.angle(normSl)/2  # add missing code according to eq (2.9)
 
     # the rest is plotting
     plot_absSl(Sl, lmax)

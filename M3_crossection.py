@@ -48,8 +48,8 @@ def M3_crossection(k, lmax, Sl):
     for l in range(lmax + 1):
         myleg = eval_legendre(l, np.cos(theta))
 
-        f = f + None       # add missing code according to eq (2.12)
-        dsigma = None       # add missing code according to eq (2.13)
+        f = f + 1/(2j*k)*(2*l+1)*(Sl[l]-1)*myleg       # add missing code according to eq (2.12)
+        dsigma = abs(f)**2*10       # add missing code according to eq (2.13)
         # dsigma should have the units mb/str in order to compare with the
         # experimental data. Recall that mb has the units of area and that
         # all lengths in this lab are expressed in femtometer (fm)
